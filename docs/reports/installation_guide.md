@@ -1,33 +1,59 @@
 # Guide d'installation — IDS Detection Lab
 
-## Prérequis
+## Partie 1 : Installation Suricata sur AWS EC2
 
-- Compte AWS
-- Clé SSH configurée
-- Ubuntu 24.04 LTS
+### Connexion instance
+```bash
+ssh -i ~/.ssh/web-server-02-key.pem ubuntu@35.180.30.37
+```
 
-## Étapes d'installation
+### Mise à jour système
+```bash
+sudo apt update && sudo apt upgrade -y
+```
 
-### 1. Création instance AWS EC2
+### Installation Suricata
+```bash
+# Ajouter repository
+sudo add-apt-repository ppa:oisf/suricata-stable -y
+sudo apt update
 
-(à documenter)
+# Installer
+sudo apt install -y suricata jq
 
-### 2. Installation Elasticsearch
+# Mettre à jour règles
+sudo suricata-update
+```
 
-(à documenter)
+### Configuration Suricata
+```bash
+# Backup config
+sudo cp /etc/suricata/suricata.yaml /etc/suricata/suricata.yaml.backup
 
-### 3. Installation Kibana
+# Configuration automatique
+sudo sed -i 's|HOME_NET: .*|HOME_NET: "[172.31.46.211/32,35.180.30.37/32]"|g' /etc/suricata/suricata.yaml
+sudo sed -i 's|interface: .*|interface: ens5|g' /etc/suricata/suricata.yaml
 
-(à documenter)
+# Test configuration
+sudo suricata -T -c /etc/suricata/suricata.yaml -v
+```
 
-### 4. Installation Logstash
+### Démarrage Suricata
+```bash
+sudo systemctl enable suricata
+sudo systemctl start suricata
+sudo systemctl status suricata
+```
 
-(à documenter)
+### Vérification logs
+```bash
+sudo tail -f /var/log/suricata/eve.json
+```
 
-### 5. Installation Suricata
+**Résultat** : 48199 règles chargées, capture trafic actif ✅
 
-(à documenter)
+---
 
-### 6. Configuration pipeline complet
+## Partie 2 : Installation Stack ELK (PC Local)
 
-(à documenter)
+(À compléter)
