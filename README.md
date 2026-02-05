@@ -1,4 +1,50 @@
+# IDS Detection Lab — Suricata + ELK Stack
+
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![Platform](https://img.shields.io/badge/platform-AWS%20EC2-orange.svg)
+![Ubuntu](https://img.shields.io/badge/Ubuntu-24.04-E95420.svg)
+![Suricata](https://img.shields.io/badge/Suricata-8.0+-red.svg)
+![ELK](https://img.shields.io/badge/ELK-8.x-005571.svg)
+
+## Projet
+
+**Système de détection d'intrusion (IDS) avec analyse temps réel et visualisation avancée des menaces réseau.**
+
+Ce projet démontre la mise en place d'une infrastructure complète de cybersécurité pour détecter, analyser et visualiser les attaques réseau en temps réel. Il utilise Suricata comme moteur de détection exposé sur Internet (AWS), et une stack ELK locale pour l'analyse et la visualisation des données.
+
+### Contexte
+
+Projet développé dans le cadre d'une **recherche d'alternance en cybersécurité (SOC / Blue Team)**. L'objectif est de démontrer des compétences techniques concrètes en :
+- Déploiement d'infrastructure de sécurité cloud
+- Détection et analyse de menaces réseau
+- Utilisation de la stack ELK (outil standard en SOC)
+- Architecture hybride cloud/on-premise
+
+### Pourquoi ce projet ?
+
+Les entreprises cherchent des profils capables de :
+- Déployer et configurer des IDS/IPS (Suricata)
+- Utiliser Elasticsearch, Logstash, Kibana pour le SIEM
+- Analyser des logs de sécurité et détecter des patterns d'attaque
+- Créer des dashboards de visualisation pour le monitoring
+- Documenter et expliquer des choix d'architecture
+
+**Ce projet répond à ces 5 points.**
+
+### Ce que vous trouverez ici
+
+- Configuration Suricata production avec 48000+ règles de détection
+- Dashboards Kibana interactifs pour visualisation des attaques
+- Géolocalisation des attaquants et analyse géographique
+- Statistiques sur types d'attaques, protocoles ciblés, patterns temporels
+- Documentation technique complète et reproductible
+- Rapports d'analyse détaillés
+
+---
+
+
 ##Architecture
+
 
 ### Architecture Hybride Cloud + Local
 ```
