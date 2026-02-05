@@ -54,6 +54,23 @@ sudo tail -f /var/log/suricata/eve.json
 
 ---
 
+### Sécurisation serveur
+```bash
+# Vérifier authentification par clé
+sudo sshd -T | grep passwordauthentication
+# Résultat : passwordauthentication no ✅
+
+# Installer fail2ban (protection brute force)
+sudo apt install -y fail2ban
+sudo systemctl enable fail2ban
+sudo systemctl start fail2ban
+```
+
+**Protection active** :
+- Authentification SSH par clé uniquement
+- Fail2ban bloque IPs après 5 tentatives échouées
+- Suricata enregistre toutes les tentatives
+
 ## Partie 2 : Installation Stack ELK (PC Local)
 
 (À compléter)
