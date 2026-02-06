@@ -156,3 +156,8 @@ sudo /usr/share/logstash/bin/logstash -f /etc/logstash/conf.d/suricata.conf
 **Résultat** : 20,343 événements ingérés dans Elasticsearch ✅
 - suricata-2026.02.06 : 10,576 documents
 - suricata-2026.02.05 : 9,767 documents
+### Visualisations Créées
+- **Top Attacking IPs** : Identification des sources malveillantes (Excl. IP Interne)
+- **Attack Categories** : Répartition par type de menace (Misc Attack, Protocol Decode, etc.)
+- **Alerts Timeline** : Analyse temporelle des pics d'activité
+- **Top Attack Signatures** : Identification précise des règles Suricata déclenchées (SSH Scan, Dshield, etc.)
