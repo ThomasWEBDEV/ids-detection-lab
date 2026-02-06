@@ -126,3 +126,33 @@ sudo systemctl start kibana
 **Résultat** : Elasticsearch 8.19.11 + Kibana 8.19.11 ✅
 
 ---
+
+### Installation Logstash
+```bash
+# Installer
+sudo apt install -y logstash
+sudo systemctl enable logstash
+```
+
+### Configuration Pipeline Suricata → Elasticsearch
+
+**Récupération logs depuis AWS** :
+```bash
+ssh -i ~/.ssh/web-server-02-key.pem ubuntu@35.180.30.37
+sudo cp /var/log/suricata/eve.json ~/eve.json
+sudo chown ubuntu:ubuntu ~/eve.json
+exit
+
+scp -i ~/.ssh/web-server-02-key.pem ubuntu@35.180.30.37:~/eve.json ~/ids-detection-lab/data/raw/
+```
+
+**Pipeline Logstash** : `/etc/logstash/conf.d/suricata.conf`
+
+**Ingestion données** :
+```bash
+sudo /usr/share/logstash/bin/logstash -f /etc/logstash/conf.d/suricata.conf
+```
+
+**Résultat** : 20,343 événements ingérés dans Elasticsearch ✅
+- suricata-2026.02.06 : 10,576 documents
+- suricata-2026.02.05 : 9,767 documents
