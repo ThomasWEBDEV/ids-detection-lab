@@ -71,6 +71,58 @@ sudo systemctl start fail2ban
 - Fail2ban bloque IPs après 5 tentatives échouées
 - Suricata enregistre toutes les tentatives
 
-## Partie 2 : Installation Stack ELK (PC Local)
 
-(À compléter)
+## Partie 2 : Installation Stack ELK (PC Local - WSL Ubuntu)
+
+---
+
+### Prérequis
+```bash
+# Vérifier environnement
+lsb_release -a  # Ubuntu 24.04.2 LTS
+free -h         # 7.4 GB RAM
+df -h ~         # 914 GB disponibles
+```
+
+### Installation Elasticsearch
+```bash
+# Importer clé GPG
+curl -fsSL https://artifacts.elastic.co/GPG-KEY-elasticsearch | sudo gpg --dearmor -o /usr/share/keyrings/elasticsearch-keyring.gpg
+
+# Ajouter repository
+echo "deb [signed-by=/usr/share/keyrings/elasticsearch-keyring.gpg] https://artifacts.elastic.co/packages/8.x/apt stable main" | sudo tee /etc/apt/sources.list.d/elastic-8.x.list
+
+# Installer
+sudo apt update
+sudo apt install -y elasticsearch
+
+# Démarrer
+sudo systemctl daemon-reload
+sudo systemctl enable elasticsearch.service
+sudo systemctl start elasticsearch.service
+```
+
+**Mot de passe généré** : `x3dzmpaWMGvji_vCA39H` (utilisateur `elastic`)
+
+### Installation Kibana
+```bash
+# Installer
+sudo apt install -y kibana
+
+# Générer token enrollment
+sudo /usr/share/elasticsearch/bin/elasticsearch-create-enrollment-token -s kibana
+
+# Démarrer
+sudo systemctl enable kibana
+sudo systemctl start kibana
+```
+
+**Interface** : http://localhost:5601
+
+**Configuration** :
+- Token enrollment collé
+- Login elastic avec mot de passe
+
+**Résultat** : Elasticsearch 8.19.11 + Kibana 8.19.11 ✅
+
+---
